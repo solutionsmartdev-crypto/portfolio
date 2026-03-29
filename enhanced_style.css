@@ -1,0 +1,82 @@
+/* Devseller Agency Premium Portfolio Styles */
+
+body {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar for a premium feel */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a; /* slate-900 */
+}
+::-webkit-scrollbar-thumb {
+  background-color: #334155; /* slate-700 */
+  border-radius: 6px;
+  border: 2px solid #0f172a;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #2563eb; /* blue-600 */
+}
+
+/* Base Typography Tweaks */
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.03em;
+}
+
+p {
+  letter-spacing: 0.01em;
+}
+
+/* Smooth scrolling override if needed */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Offset for fixed navbar */
+}
+
+/* Component specifics - Buttons and Links */
+a {
+  outline: none;
+}
+
+/* Optional: Add a subtle selection style to match brand */
+::selection {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+/* Micro-interactions & Utility classes */
+.about-card {
+  transform: translateY(0);
+}
+.about-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Smooth transition for dynamic images */
+#aboutPreview {
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhancing standard Tailwind groups */
+.group:hover .group-hover\:translate-x-1 {
+  transform: translateX(4px);
+}
+.group:hover .group-hover\:scale-105 {
+  transform: scale(1.05);
+}
+
+/* Glow effects for dark sections */
+.shadow-glow {
+  box-shadow: 0 0 40px -10px rgba(37, 99, 235, 0.3);
+}
+
+/* Navbar backdrop blur fallback */
+@supports not (backdrop-filter: blur(12px)) {
+  nav {
+    background-color: rgba(15, 23, 42, 0.98); /* Fallback for unsupported browsers */
+  }
+}
